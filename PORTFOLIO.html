@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matheus Passiani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única alinhada à esquerda; hero com arena animada; seções separadas por linhas finas, sem cards repetidos. */
+:root {
+  --bg: #0d1021;
+  --surface: #151a3a;
+  --line: #272d5a;
+  --text: #e8e9f4;
+  --muted: #a0a5c8;
+  --gold: #f5b63c;
+  --teal: #46d3c2;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+a { color: var(--gold); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+.wrap { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+
+header.top { padding-block: 1.25rem; }
+header.top .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: center; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--gold); }
+
+.hero { padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+.lead { font-size: clamp(1.15rem, 2.4vw, 1.5rem); max-width: 34em; margin: 0; color: var(--text); text-wrap: pretty; }
+.lead span { color: var(--muted); }
+
+.arena { margin-top: clamp(2rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.arena canvas { display: block; width: 100%; height: 190px; }
+
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+section > .wrap > h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 2rem;
+}
+h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+p { margin: 0 0 1rem; max-width: 62ch; text-wrap: pretty; }
+.muted { color: var(--muted); }
+.tag { display: inline-block; font-size: 0.875rem; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.7rem; margin: 0 0.4rem 0.4rem 0; }
+.tags { margin-top: 0.5rem; }
+
+.feature { display: grid; grid-template-columns: 1fr; gap: 2rem; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+.feature ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.feature li { padding-left: 1rem; border-left: 2px solid var(--gold); }
+.feature li b { display: block; font-weight: 600; }
+.feature li span { color: var(--muted); }
+
+.btn { display: inline-block; margin-top: 0.75rem; background: var(--gold); color: #1a1405; font-weight: 600; text-decoration: none; padding: 0.7rem 1.4rem; border-radius: 6px; transition: transform 0.15s, background 0.15s; }
+.btn:hover { background: #ffd06b; color: #1a1405; transform: translateY(-2px); }
+.feature + .feature { padding-top: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+.pair { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-top: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+.two { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+.two ul { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--muted); }
+.two li { margin-bottom: 0.35rem; }
+.two li::marker { color: var(--gold); }
+
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 40rem; }
+.path li { position: relative; padding: 0 0 1.5rem 1.75rem; border-left: 2px solid var(--line); margin-left: 6px; }
+.path li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.path li::before { content: ""; position: absolute; left: -7px; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+.path b { font-weight: 600; display: block; }
+.path span { color: var(--muted); }
+
+.contact-list { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 1.15rem; }
+footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+
+@media (min-width: 760px) {
+  .feature { grid-template-columns: 1.1fr 1fr; gap: 3rem; }
+  .pair, .two { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo">Matheus Passiani</a>
+    <nav aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#rumo">Rumo</a>
+      <a href="#contato" id="nav-contato" hidden>Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Matheus Passiani</h1>
+      <p class="lead">Estou no 3º ano do técnico em Desenvolvimento de Sistemas. Crio jogos e sites com HTML, CSS e JavaScript. <span>Meu objetivo é trabalhar com investimentos.</span></p>
+      <div class="arena" aria-hidden="true"><canvas id="arena"></canvas></div>
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="wrap">
+      <h2>Projetos</h2>
+
+      <div class="feature">
+        <div>
+          <h3>Arena dos Reis</h3>
+          <p>Jogo de batalha com cartas inspirado em jogos de arena. Feito só com HTML, CSS e JavaScript, sem bibliotecas.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <a class="btn" href="https://claude.ai/artifact/NNq3TKrex9XjRs5D8Tdc2W" target="_blank" rel="noopener">Jogar Arena dos Reis</a>
+        </div>
+        <ul>
+          <li><b>Inteligência artificial</b><span>O adversário é controlado por IA e joga contra o seu deck.</span></li>
+          <li><b>Baús e evolução de cartas</b><span>Evoluir uma carta custa ouro e cópias da própria carta, e as cópias vêm dos baús. O custo muda conforme a raridade.</span></li>
+          <li><b>10 cartas novas</b><span>Tropas, feitiços e construções, como a cabana que só invoca goblins quando há inimigos por perto.</span></li>
+          <li><b>Menu de testes</b><span>Painel de administrador com senha para invocar baús e dar ouro durante o desenvolvimento.</span></li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Abismo</h3>
+          <p>Jogo 3D de mergulho na Fossa das Marianas. Você desce de 6.000 m até 10.935 m de profundidade, desviando de minas e cristais e coletando orbes bioluminescentes.</p>
+          <div class="tags"><span class="tag">Three.js</span><span class="tag">3D no navegador</span><span class="tag">JavaScript</span></div>
+          <a class="btn" href="https://claude.ai/artifact/M1W7as2k8wUFjyT8D2VRz5" target="_blank" rel="noopener">Jogar Abismo</a>
+        </div>
+        <ul>
+          <li><b>Descida por zonas</b><span>A profundidade aparece num medidor lateral, e a zona muda durante a partida.</span></li>
+          <li><b>Pontos e combo</b><span>Orbes coletados em sequência aumentam a pontuação.</span></li>
+          <li><b>Casco com 3 vidas</b><span>Cada colisão com mina ou cristal gasta um ponto do casco.</span></li>
+          <li><b>Som e telas completas</b><span>Tela inicial, tela final com melhor pontuação e botão para ligar e desligar o som.</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="rumo">
+    <div class="wrap">
+      <h2>Para onde vou</h2>
+      <p>Já invisto em FIIs e quero trabalhar com a carteira de outras pessoas. A tecnologia entra como ferramenta: automatizar análises, organizar dados e criar sistemas.</p>
+      <ol class="path">
+        <li><b>Faculdade de Gestão Financeira</b><span>Decidido. Começa depois do técnico.</span></li>
+        <li><b>CPA-10 cedo</b><span>Para conseguir estágio na área.</span></li>
+        <li><b>CPA-20</b><span>Se o caminho for assessoria de investimentos.</span></li>
+        <li><b>Python, SQL e inglês</b><span>Reforçar durante todo o percurso.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contato" hidden>
+    <div class="wrap">
+      <h2>Contato</h2>
+      <div class="contact-list" id="contact-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Matheus Passiani, técnico em Desenvolvimento de Sistemas. Atualizado em dezembro de 2026.</div>
+</footer>
+
+<script>
+/* Preencha para mostrar a seção de contato. Campos vazios não aparecem. */
+var CONTACT = { email: "", github: "", linkedin: "" };
+
+(function () {
+  var list = document.getElementById("contact-list");
+  var items = [];
+  if (CONTACT.email) items.push('<a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>');
+  if (CONTACT.github) items.push('<a href="' + CONTACT.github + '">GitHub</a>');
+  if (CONTACT.linkedin) items.push('<a href="' + CONTACT.linkedin + '">LinkedIn</a>');
+  if (items.length) {
+    list.innerHTML = items.join("");
+    document.getElementById("contato").hidden = false;
+    document.getElementById("nav-contato").hidden = false;
+  }
+})();
+
+/* Arena: duas equipes de peças andam pelas pontes, se encontram e ainda atacam as torres. */
+(function () {
+  var canvas = document.getElementById("arena");
+  var ctx = canvas.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 190, dpr = 1;
+  var units = [], sparks = [], flash = { l: 0, r: 0 };
+  var timer = 0, side = 0;
+  var TEAL = "#46d3c2", GOLD = "#f5b63c";
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function lanes() { return [H * 0.3, H * 0.7]; }
+
+  function spawn() {
+    var l = lanes();
+    var y = l[Math.floor(Math.random() * 2)] + (Math.random() * 10 - 5);
+    var team = side % 2;
+    side++;
+    units.push({
+      x: team === 0 ? 62 : W - 62,
+      y: y,
+      dir: team === 0 ? 1 : -1,
+      team: team,
+      v: 38 + Math.random() * 22,
+      r: 4 + Math.random() * 2
+    });
+  }
+
+  function burst(x, y) {
+    for (var i = 0; i < 7; i++) {
+      var a = Math.random() * Math.PI * 2;
+      sparks.push({ x: x, y: y, vx: Math.cos(a) * 40, vy: Math.sin(a) * 40, life: 0.4 });
+    }
+  }
+
+  function step(dt) {
+    timer -= dt;
+    if (timer <= 0) { spawn(); timer = 0.7 + Math.random() * 0.5; }
+    var i, j;
+    for (i = 0; i < units.length; i++) units[i].x += units[i].dir * units[i].v * dt;
+    for (i = 0; i < units.length; i++) {
+      var a = units[i];
+      if (a.dead) continue;
+      for (j = i + 1; j < units.length; j++) {
+        var b = units[j];
+        if (b.dead || a.team === b.team) continue;
+        if (Math.abs(a.x - b.x) < 9 && Math.abs(a.y - b.y) < 14) {
+          a.dead = b.dead = true;
+          burst((a.x + b.x) / 2, (a.y + b.y) / 2);
+          break;
+        }
+      }
+      if (!a.dead && a.team === 0 && a.x > W - 52) { a.dead = true; flash.r = 0.25; }
+      if (!a.dead && a.team === 1 && a.x < 52) { a.dead = true; flash.l = 0.25; }
+    }
+    units = units.filter(function (u) { return !u.dead; });
+    sparks.forEach(function (s) { s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; });
+    sparks = sparks.filter(function (s) { return s.life > 0; });
+    flash.l = Math.max(0, flash.l - dt);
+    flash.r = Math.max(0, flash.r - dt);
+  }
+
+  function tower(x, color, lit) {
+    var y = H / 2;
+    ctx.fillStyle = lit ? "#ffffff" : color;
+    ctx.globalAlpha = lit ? 0.95 : 0.85;
+    ctx.fillRect(x - 15, y - 22, 30, 44);
+    ctx.beginPath();
+    ctx.moveTo(x - 15, y - 22); ctx.lineTo(x - 15, y - 32); ctx.lineTo(x - 7, y - 26);
+    ctx.lineTo(x, y - 34); ctx.lineTo(x + 7, y - 26); ctx.lineTo(x + 15, y - 32); ctx.lineTo(x + 15, y - 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#121740";
+    ctx.fillRect(0, 0, W, H);
+    // rio
+    var mid = W / 2;
+    ctx.fillStyle = "#1d2b6b";
+    ctx.fillRect(mid - 22, 0, 44, H);
+    // pontes
+    var l = lanes();
+    ctx.fillStyle = "#3a3f78";
+    for (var k = 0; k < 2; k++) ctx.fillRect(mid - 26, l[k] - 11, 52, 22);
+    // trilhas
+    ctx.strokeStyle = "#272d5a";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    for (k = 0; k < 2; k++) {
+      ctx.beginPath(); ctx.moveTo(62, l[k]); ctx.lineTo(W - 62, l[k]); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    tower(34, TEAL, flash.l > 0);
+    tower(W - 34, GOLD, flash.r > 0);
+    units.forEach(function (u) {
+      ctx.fillStyle = u.team === 0 ? TEAL : GOLD;
+      ctx.beginPath(); ctx.arc(u.x, u.y, u.r, 0, Math.PI * 2); ctx.fill();
+    });
+    sparks.forEach(function (s) {
+      ctx.globalAlpha = Math.max(0, s.life / 0.4);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  var last = 0;
+  function frame(t) {
+    var dt = Math.min((t - last) / 1000, 0.05);
+    last = t;
+    step(dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  for (var n = 0; n < 160; n++) step(0.016);
+  draw();
+  window.addEventListener("resize", function () { resize(); draw(); });
+  if (!reduce) requestAnimationFrame(function (t) { last = t; frame(t); });
+})();
+</script>
+</body>
+</html>
